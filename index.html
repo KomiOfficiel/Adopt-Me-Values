@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdoptValues Dark — Values & Backpack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-dots"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">AV</div>
+      <div>
+        <h1>Adopt<span>Values</span></h1>
+        <p class="subtitle">Dark Edition • FR Values</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="values">Valeurs</button>
+      <button class="nav-btn" data-view="backpack">
+        Backpack <span id="nav-count" class="pill-count">0</span>
+      </button>
+      <button class="nav-btn" data-view="trade">Calculateur Trade</button>
+    </nav>
+
+    <div class="total-badge">
+      <span>Valeur Inventaire</span>
+      <strong id="total-inv-value">0</strong>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VUE 1 : VALEURS ==================== -->
+    <section id="view-values" class="view active">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="values-search" placeholder="Rechercher un pet (Bat Dragon, Owl...)">
+        </div>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-rarity="all">Tous</button>
+          <button class="filter-btn" data-rarity="Legendary">Legendary</button>
+          <button class="filter-btn" data-rarity="Ultra-Rare">Ultra-Rare</button>
+          <button class="filter-btn" data-rarity="Rare">Rare</button>
+        </div>
+      </div>
+
+      <div id="values-grid" class="values-grid"></div>
+    </section>
+
+    <!-- ==================== VUE 2 : BACKPACK ==================== -->
+    <section id="view-backpack" class="view">
+      <div class="backpack-wrapper">
+        <div class="backpack-shadow-layer"></div>
+        <div class="backpack-window">
+          <div class="bp-header">
+            <div class="bp-title">
+              <svg class="bp-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M6 20h12a2 2 0 0 0 2-2V9a5 5 0 0 0-10 0v9"></path>
+                <path d="M9 5V4a3 3 0 0 1 6 0v1"></path>
+                <line x1="10" y1="13" x2="14" y2="13"></line>
+              </svg>
+              <h2>BACKPACK</h2>
+            </div>
+
+            <div class="bp-search">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="bp-search-input" placeholder="Enter Search...">
+            </div>
+
+            <button id="bp-add-btn" class="bp-action-add" title="Ajouter un objet">+ Ajouter</button>
+          </div>
+
+          <div class="bp-body">
+            <aside class="bp-sidebar">
+              <button class="bp-cat-btn active" data-cat="Pets">Pets</button>
+              <button class="bp-cat-btn" data-cat="Pet Wear">Pet Wear</button>
+              <button class="bp-cat-btn" data-cat="Strollers">Strollers</button>
+              <button class="bp-cat-btn" data-cat="Food">Food</button>
+              <button class="bp-cat-btn" data-cat="Vehicles">Vehicles</button>
+              <button class="bp-cat-btn" data-cat="Toys">Toys</button>
+              <button class="bp-cat-btn" data-cat="Gifts">Gifts</button>
+            </aside>
+
+            <div class="bp-grid-container">
+              <div id="bp-grid" class="bp-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VUE 3 : CALCULATEUR DE TRADE ==================== -->
+    <section id="view-trade" class="view">
+      <div class="adopt-trade-panel">
+        <h2 class="adopt-trade-title">Add Items to Calculate</h2>
+
+        <div class="adopt-trade-meter-bar">
+          <div id="trade-meter-fill" class="adopt-trade-meter-fill win"></div>
+        </div>
+
+        <div class="adopt-trade-main">
+          <!-- Côté YOU -->
+          <div class="adopt-trade-col">
+            <div class="adopt-col-head">
+              <h3>YOU</h3>
+              <span id="offer-you-val" class="adopt-side-total">0</span>
+            </div>
+            <div id="trade-you-grid" class="adopt-3x3-box"></div>
+          </div>
+
+          <!-- Bouton central TRADE (échange YOU <-> THEM) -->
+          <div class="adopt-trade-center">
+            <button id="swap-trade-btn" class="adopt-swap-btn" type="button" title="Échanger YOU et THEM">
+              <span class="adopt-swap-label">TRADE</span>
+              <svg class="adopt-swap-arrows" viewBox="0 0 64 64" fill="currentColor">
+                <path d="M32 10c-9.4 0-17.4 5.9-20.6 14.2a3.5 3.5 0 0 0 6.5 2.5A15 15 0 0 1 45 21.6l-4.5 4.5a2 2 0 0 0 1.4 3.4h12.6a2 2 0 0 0 2-2V14.9a2 2 0 0 0-3.4-1.4l-3.6 3.6A22 22 0 0 0 32 10zm20.6 29.8a3.5 3.5 0 0 0-6.5-2.5A15 15 0 0 1 19 42.4l4.5-4.5a2 2 0 0 0-1.4-3.4H9.5a2 2 0 0 0-2 2v12.6a2 2 0 0 0 3.4 1.4l3.6-3.6A22 22 0 0 0 52.6 39.8z"/>
+              </svg>
+            </button>
+            <span id="trade-verdict" class="adopt-verdict-tag even">FAIR</span>
+            <span id="trade-diff" class="adopt-diff-text">+0</span>
+          </div>
+
+          <!-- Côté THEM -->
+          <div class="adopt-trade-col">
+            <div class="adopt-col-head">
+              <h3>THEM</h3>
+              <span id="offer-them-val" class="adopt-side-total">0</span>
+            </div>
+            <div id="trade-them-grid" class="adopt-3x3-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale de sélection rapide -->
+  <div id="picker-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Ajouter un objet</h3>
+        <button id="close-modal" class="close-btn" aria-label="Fermer">X</button>
+      </div>
+      <div class="modal-potions">
+        <button class="pot-toggle" data-pot="F">F</button>
+        <button class="pot-toggle" data-pot="R">R</button>
+        <button class="pot-toggle" data-pot="N">N</button>
+        <button class="pot-toggle" data-pot="M">M</button>
+      </div>
+      <div id="modal-list" class="modal-list"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
